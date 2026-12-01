@@ -11,6 +11,11 @@ export const Årsakskoder = {
 };
 export const ÅrsakskodeKeys = Object.keys(Årsakskoder) as Årsakskode[];
 
+// Gir egen melding kun når feltet mangler, ellers zod sin standardmelding (som required_error i zod 3).
+const påkrevd = (melding: string) => ({
+    error: (issue: { input?: unknown }) => (issue.input === undefined ? melding : undefined),
+});
+
 export type Yrkeskategori = z.infer<typeof Yrkeskategori>;
 export const Yrkeskategori = z.object({
     konseptId: z.number(),
@@ -32,32 +37,19 @@ export const Permitteringsskjema = z
         bedriftNr: z.string(),
         bedriftNavn: z.string(),
 
-        kontaktNavn: z.string({
-            required_error: 'Navn på kontakperson må fylles ut',
+        kontaktNavn: z.string(påkrevd('Navn på kontakperson må fylles ut')),
+        kontaktEpost: z.string(påkrevd('E-post til kontakperson må fylles ut')).email({
+            error: 'E-post til kontaktperson er ikke gyldig',
         }),
-        kontaktEpost: z
-            .string({
-                required_error: 'E-post til kontakperson må fylles ut',
-            })
-            .email({
-                message: 'E-post til kontaktperson er ikke gyldig',
-            }),
-        kontaktTlf: z.string({
-            required_error: 'Telefonnummer til kontakperson må fylles ut',
-        }),
+        kontaktTlf: z.string(påkrevd('Telefonnummer til kontakperson må fylles ut')),
 
         antallBerørt: z.coerce
-            .number({
-                required_error: 'Antall berørte må fylles ut',
-                invalid_type_error: 'Antall berørte må være et heltall',
-            })
+            .number({ error: 'Antall berørte må være et heltall' })
             .int('Antall berørte må være et heltall')
-            .min(1, { message: 'Antall berørte må være minst 1' }),
+            .min(1, { error: 'Antall berørte må være minst 1' }),
 
-        årsakskode: z.enum([ÅrsakskodeKeys[0], ...ÅrsakskodeKeys], {
-            // magic-ref https://github.com/colinhacks/zod/discussions/839#discussioncomment-1885806
-            required_error: 'Årsak må fylles ut',
-        }),
+        // magic-ref https://github.com/colinhacks/zod/discussions/839#discussioncomment-1885806
+        årsakskode: z.enum([ÅrsakskodeKeys[0], ...ÅrsakskodeKeys], påkrevd('Årsak må fylles ut')),
         årsakstekst: z.string().optional(), // validated by årsakskode
         yrkeskategorier: z
             .array(Yrkeskategori)
@@ -71,7 +63,7 @@ export const Permitteringsskjema = z
         startDato: z.any().transform((arg, ctx) => {
             if (arg === undefined) {
                 ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
+                    code: 'custom',
                     message: 'Startdato må fylles ut',
                     path: ['startDato'],
                 });
@@ -82,7 +74,7 @@ export const Permitteringsskjema = z
                 return new Date(arg);
             } catch (e) {
                 ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
+                    code: 'custom',
                     message: 'Startdato må være en gyldig dato',
                     path: ['startDato'],
                 });

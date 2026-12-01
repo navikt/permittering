@@ -26,10 +26,14 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+    # Grupper uten applies-to gjelder bare versjonsoppdateringer.
     groups:
       pnpm:
         patterns: ["*"]
         update-types: [minor, patch]
+      pnpm-sikkerhet:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: github-actions
     directory: "/"
@@ -42,4 +46,7 @@ updates:
       default-days: 3
     groups:
       github-actions:
+        patterns: ["*"]
+      github-actions-sikkerhet:
+        applies-to: security-updates
         patterns: ["*"]
