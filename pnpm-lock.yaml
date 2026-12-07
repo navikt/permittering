@@ -14,7 +14,7 @@ importers:
     dependencies:
       '@grafana/faro-web-sdk':
         specifier: ^2.13.0
-        version: 2.15.0
+        version: 2.16.0
       '@navikt/aksel-icons':
         specifier: ^6.17.0
         version: 6.17.0
@@ -78,10 +78,10 @@ importers:
         version: 4.1.5
       prettier:
         specifier: ^3.9.10
-        version: 3.10.1
+        version: 3.10.2
       pretty-quick:
         specifier: ^3.3.1
-        version: 3.3.1(prettier@3.10.1)
+        version: 3.3.1(prettier@3.10.2)
       ts-jest:
         specifier: ^29.4.15
         version: 29.4.15(@babel/core@7.29.7(supports-color@8.1.1))(@jest/transform@30.5.2(supports-color@8.1.1))(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(esbuild@0.28.2)(jest-util@30.5.1)(jest@30.5.2(@types/node@26.6.5)(supports-color@8.1.1))(typescript@5.9.3)
@@ -445,11 +445,11 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@grafana/faro-core@2.15.0':
-    resolution: {integrity: sha512-kya8i2FHCKT7oVoh42KY5zUYZmeyPpmAJ5dfAwbv0YYzgakTytPkXD+zYCx17A8LHysQZzl5mz81zsgtDjufUw==}
+  '@grafana/faro-core@2.16.0':
+    resolution: {integrity: sha512-uXYi+R3sgO1pwy738Pi7rLBs8cDUw9NNvUKd5vF5E5KpqcBe3gXxdacbElYD7un6ufOJx8wE0Dn9pRC9Byp66g==}
 
-  '@grafana/faro-web-sdk@2.15.0':
-    resolution: {integrity: sha512-d9xMaHUCoqZ2rwFd6emFxmz7Vdw1fJPhdbEoz4pke2m2eGG8dd6acqQBCA+rPAtVfOI39/GlwGXNR1fhgE1+6w==}
+  '@grafana/faro-web-sdk@2.16.0':
+    resolution: {integrity: sha512-j97AqmFqDIcs8su4Jxuh/+TfJ2/HNRw9YDxAGUzHbapcjPSwpfwCUW28oagdOtu5gJxpAMv6MKiWhKYFvSQDkw==}
 
   '@isaacs/cliui@8.0.2':
     resolution: {integrity: sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA==}
@@ -2045,8 +2045,8 @@ packages:
     resolution: {integrity: sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==}
     engines: {node: '>= 0.4'}
 
-  prettier@3.10.1:
-    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -2845,14 +2845,14 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@grafana/faro-core@2.15.0':
+  '@grafana/faro-core@2.16.0':
     dependencies:
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/otlp-transformer': 0.223.0(@opentelemetry/api@1.10.0)
 
-  '@grafana/faro-web-sdk@2.15.0':
+  '@grafana/faro-web-sdk@2.16.0':
     dependencies:
-      '@grafana/faro-core': 2.15.0
+      '@grafana/faro-core': 2.16.0
       ua-parser-js: 1.0.41
       web-vitals: 6.2.3
 
@@ -4766,7 +4766,7 @@ snapshots:
 
   possible-typed-array-names@1.1.0: {}
 
-  prettier@3.10.1: {}
+  prettier@3.10.2: {}
 
   pretty-format@26.6.2:
     dependencies:
@@ -4782,7 +4782,7 @@ snapshots:
       '@jest/schemas': 30.5.0
       ansi-styles: 5.2.0
 
-  pretty-quick@3.3.1(prettier@3.10.1):
+  pretty-quick@3.3.1(prettier@3.10.2):
     dependencies:
       execa: 4.1.0
       find-up: 4.1.0
@@ -4790,7 +4790,7 @@ snapshots:
       mri: 1.2.0
       picocolors: 1.1.1
       picomatch: 3.0.2
-      prettier: 3.10.1
+      prettier: 3.10.2
       tslib: 2.8.1
 
   prop-types@15.8.1:
