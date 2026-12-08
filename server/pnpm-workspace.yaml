@@ -1,0 +1,7 @@
+registries:
+  https://registry.npmjs.org/:
+    scopes:
+      - '@'
+  https://npm.pkg.github.com/:
+    scopes:
+      - '@navikt'
