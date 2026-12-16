@@ -14,6 +14,8 @@ jobs:
       id-token: "write"
     name: Build and run tests
     runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.gar-push.outputs.image }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -60,7 +62,7 @@ jobs:
           CLUSTER: dev-gcp
           RESOURCE: nais/dev-gcp.yaml
           PRINT_PAYLOAD: true
-          VAR: commit=${{ github.sha }},image=${{ steps.login.outputs.registry }}/permittering:${{ github.sha }}
+          VAR: commit=${{ github.sha }},image=${{ needs.compile-test-and-build.outputs.image }}
           REF: ${{ github.sha }}
 
   deploy-demo-app:
@@ -82,7 +84,7 @@ jobs:
           CLUSTER: dev-gcp
           RESOURCE: nais/demo.yaml
           PRINT_PAYLOAD: true
-          VAR: commit=${{ github.sha }},image=${{ steps.login.outputs.registry }}/permittering:${{ github.sha }}
+          VAR: commit=${{ github.sha }},image=${{ needs.compile-test-and-build.outputs.image }}
           REF: ${{ github.sha }}
 
   deploy-to-prod-gcp:
@@ -106,5 +108,5 @@ jobs:
           CLUSTER: prod-gcp
           RESOURCE: nais/prod-gcp.yaml
           PRINT_PAYLOAD: true
-          VAR: commit=${{ github.sha }},image=${{ steps.login.outputs.registry }}/permittering:${{ github.sha }}
+          VAR: commit=${{ github.sha }},image=${{ needs.compile-test-and-build.outputs.image }}
           REF: ${{ github.sha }}
